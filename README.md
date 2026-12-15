@@ -18,8 +18,19 @@ conda activate diseasego
 pip install -r requirements.txt
 ```
 
+```
+
 Download the DiseaseGO weights (`diseasego.safetensors`, 326 MB) from
-**[TODO: add download link]** and put the file in `weights/`.
+[Google Drive](https://drive.google.com/drive/folders/1U3GnPn9gtEDn8AKbU3WcNNsLnGrbBhka?usp=sharing)
+and put the file in the `weights/` folder of this repository:
+
+```
+DiseaseGO/
+└── weights/
+    └── diseasego.safetensors
+```
+
+If you keep the file somewhere else, pass its location with `--weights /path/to/diseasego.safetensors`.
 
 The pretrained GoBERT backbone is downloaded automatically from Hugging Face
 ([MM-YY-WW/GoBERT](https://huggingface.co/MM-YY-WW/GoBERT)) the first time you run
