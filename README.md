@@ -135,18 +135,3 @@ reproductive_system_disease, schizophrenia.
 The disease-specific GO set of each category is in
 `data/disease_go_sets/<category>.txt` (one GO ID per line).
 
-## Citation
-
-If you use DiseaseGO, please cite our paper **[TODO: add reference]** and GoBERT:
-
-```bibtex
-@inproceedings{miao2025gobert,
-  title={GoBERT: Gene Ontology Graph Informed BERT for Universal Gene Function Prediction},
-  author={Miao, Yuwei and Guo, Yuzhi and Ma, Hehuan and Yan, Jingquan and Jiang, Feng and Liao, Rui and Huang, Junzhou},
-  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-  volume={39},
-  number={1},
-  pages={622--630},
-  year={2025}
-}
-```
