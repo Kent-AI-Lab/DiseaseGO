@@ -18,7 +18,6 @@ conda activate diseasego
 pip install -r requirements.txt
 ```
 
-
 Download the DiseaseGO weights (`diseasego.safetensors`, 326 MB) from
 [Google Drive](https://drive.google.com/drive/folders/1U3GnPn9gtEDn8AKbU3WcNNsLnGrbBhka?usp=sharing)
 and put the file in the `weights/` folder of this repository:
@@ -45,9 +44,11 @@ python predict.py --input examples/example_genes.tsv --output scores.csv
 
 | gene | n_go_terms_used | Alzheimer_disease | Parkinson_disease | ... |
 |---|---|---|---|---|
-| 1600014C10Rik | 8 | 0.250 | 0.661 | ... |
+| IL17A | 41 | 0.146 | 0.109 | ... |
 
 Scores lie in [0, 1]; higher means more relevant to that category.
+The example file contains ten human genes (TP53, BRCA1, APP, SNCA, SOD1, INS, IL17A, IL23A,
+NOD2, TLR9) with their GO annotations.
 
 ## Input
 
@@ -55,8 +56,8 @@ Scores lie in [0, 1]; higher means more relevant to that category.
 name, a tab, then GO IDs separated by spaces:
 
 ```
-1600014C10Rik	GO:0005739 GO:0005783 GO:0005829 GO:0006914 GO:0006915
-1700012B09Rik	GO:0036064 GO:0060271 GO:0097546
+IL17A	GO:0002225 GO:0005125 GO:0005515 GO:0005576 GO:0005886 ...
+SOD1	GO:0000303 GO:0001541 GO:0001819 GO:0001890 GO:0001895 ...
 ```
 
 **Option 2 – gene symbols plus a GO annotation file** (`--genes` and `--gaf`).
@@ -98,6 +99,11 @@ per gene. Add `--disease <category>` to condition the embedding on a disease.
 genes for one disease category (scores are averaged before the sigmoid):
 
 ```bash
+# toy example shipped with the repository
+python score_pathways.py --gmt examples/example_pathways.gmt --input examples/example_genes.tsv \
+    --disease inflammatory_bowel_disease --output pathways.csv
+
+# your own gene sets
 python score_pathways.py --gmt my_pathways.gmt --gaf goa_human.gaf.gz \
     --disease inflammatory_bowel_disease --output pathways.csv
 ```
@@ -111,8 +117,8 @@ from diseasego import DiseaseGO
 
 model = DiseaseGO("weights/diseasego.safetensors")
 pred = model.predict([
-    ["GO:0005739", "GO:0005783", "GO:0005829", "GO:0006914", "GO:0006915"],
-    ["GO:0036064", "GO:0060271", "GO:0097546"],
+    ["GO:0002225", "GO:0005125", "GO:0005515", "GO:0005576", "GO:0005886"],   # first GO terms of IL17A
+    ["GO:0000303", "GO:0001541", "GO:0001819", "GO:0001890", "GO:0001895"],   # first GO terms of SOD1
 ])
 pred.diseases     # 24 category names
 pred.scores       # array [n_genes, 24], values in [0, 1]
@@ -134,4 +140,3 @@ reproductive_system_disease, schizophrenia.
 
 The disease-specific GO set of each category is in
 `data/disease_go_sets/<category>.txt` (one GO ID per line).
-
